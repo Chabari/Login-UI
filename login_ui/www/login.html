@@ -1,0 +1,316 @@
+{% extends "templates/web.html" %}
+{% block navbar %}{% endblock %}
+{% block sidebar %}{% endblock %}
+
+{% block head_include %}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{% include "login_ui/public/css/login_ui.css" %}
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="login-ui-wrapper">
+	<!-- Left Panel - Branding -->
+	<div class="login-ui-brand-panel">
+		<div class="brand-content">
+			<div class="brand-shapes">
+				<div class="shape shape-1"></div>
+				<div class="shape shape-2"></div>
+				<div class="shape shape-3"></div>
+				<div class="shape shape-4"></div>
+				<div class="shape shape-5"></div>
+			</div>
+			<div class="brand-text">
+				<div class="brand-logo-wrap">
+					<img class="brand-logo" src="{{ logo }}" alt="{{ app_name }}">
+				</div>
+				<h1 class="brand-title">{{ app_name or _("Frappe") }}</h1>
+				<p class="brand-subtitle">{{ _("Streamline your workflow. Empower your team.") }}</p>
+				<div class="brand-features">
+					<div class="feature-item">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+						<span>{{ _("Secure & Reliable") }}</span>
+					</div>
+					<div class="feature-item">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+						<span>{{ _("Fast & Intuitive") }}</span>
+					</div>
+					<div class="feature-item">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+						<span>{{ _("Built for Teams") }}</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Right Panel - Forms -->
+	<div class="login-ui-form-panel">
+		<div class="form-panel-inner">
+
+			<!-- =============== LOGIN SECTION =============== -->
+			<section class="login-ui-section for-login active" id="section-login">
+				<div class="section-header">
+					<h2>{{ _("Welcome back") }}</h2>
+					<p class="text-muted">{{ _("Sign in to continue to {0}").format(app_name or _("Frappe")) }}</p>
+				</div>
+
+				{% if social_login or login_with_email_link %}
+				<!-- Social Login Buttons -->
+				<div class="social-login-section">
+					{% for provider in provider_logins %}
+					<a href="{{ provider.auth_url }}" class="btn-social-login">
+						{% if provider.icon %}{{ provider.icon }}{% endif %}
+						<span>{{ _("Continue with {0}").format(provider.provider_name) }}</span>
+					</a>
+					{% endfor %}
+
+					{% if login_with_frappe_cloud_url %}
+					<a href="{{ login_with_frappe_cloud_url }}" class="btn-social-login btn-frappe-cloud">
+						<svg width="20" height="18" viewBox="0 5 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24.5011 14.1124C23.3954 12.4873 21.532 11.5477 19.594 11.6747C18.7616 10.1384 17.2211 9.12267 15.4198 9.0084C14.1651 8.93222 12.8979 9.3766 11.9165 10.24C11.2456 10.8367 10.7611 11.5223 10.463 12.2968C10.289 12.7539 9.89151 13.0459 9.46912 13.0459H6.5V15.5852H9.46912C10.9226 15.5852 12.2271 14.6584 12.7737 13.2237C12.9227 12.8301 13.1712 12.4873 13.5439 12.1571C14.0284 11.7255 14.662 11.4969 15.2583 11.535C16.1528 11.5985 16.7863 12.0175 17.1839 12.538C17.6063 13.0205 17.8423 13.7696 17.979 14.5187C18.774 14.2902 19.6437 14.0997 20.476 14.2394C21.1593 14.3536 21.7929 14.7218 22.2525 15.2678C22.327 15.3567 22.4016 15.4456 22.4637 15.5471C23.06 16.4232 23.1718 17.5024 22.7743 18.5689C22.414 19.5592 21.0847 20.4607 19.9791 20.4607H11.3326C10.1524 20.4607 9.18339 19.5592 9.03432 18.4038H6.54969C6.71119 20.9686 8.78585 23 11.3326 23H19.9915C22.1283 23 24.3769 21.451 25.1098 19.4704C25.7931 17.6167 25.5695 15.6614 24.5135 14.0997L24.5011 14.1124Z" fill="currentColor"/></svg>
+						<span>{{ _("Continue with Frappe Cloud") }}</span>
+					</a>
+					{% endif %}
+
+					{% if login_with_email_link %}
+					<a href="#login-with-email-link" class="btn-social-login btn-email-link">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+						<span>{{ _("Login with Email Link") }}</span>
+					</a>
+					{% endif %}
+
+					{% if not disable_user_pass_login or (ldap_settings and ldap_settings.enabled) %}
+					<div class="divider-with-text">
+						<span>{{ _("or sign in with email") }}</span>
+					</div>
+					{% endif %}
+				</div>
+				{% endif %}
+
+				{% if not disable_user_pass_login or (ldap_settings and ldap_settings.enabled) %}
+				<form class="login-ui-form form-login" role="form">
+					<div class="form-group-modern">
+						<div class="input-wrapper">
+							<input type="text" id="login_email" class="input-modern" placeholder=" " required autofocus autocomplete="username">
+							<label for="login_email" class="label-modern">{{ login_label or _("Email") }}</label>
+							<div class="input-icon">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+							</div>
+						</div>
+					</div>
+					<div class="form-group-modern">
+						<div class="input-wrapper">
+							<input type="password" id="login_password" class="input-modern" placeholder=" " required autocomplete="current-password">
+							<label for="login_password" class="label-modern">{{ _("Password") }}</label>
+							<div class="input-icon">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+							</div>
+							<button type="button" class="toggle-password" toggle="#login_password">
+								<svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+							</button>
+						</div>
+					</div>
+
+					{% if not disable_user_pass_login %}
+					<div class="form-options">
+						<a href="#forgot" class="forgot-link">{{ _("Forgot password?") }}</a>
+					</div>
+					{% endif %}
+
+					<div class="form-actions">
+						{% if not disable_user_pass_login %}
+						<button type="submit" class="btn-login-modern btn-primary-modern">
+							<span class="btn-text">{{ _("Sign In") }}</span>
+							<span class="btn-loader">
+								<svg class="spinner" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 70" stroke-linecap="round"/></svg>
+							</span>
+						</button>
+						{% endif %}
+						{% if ldap_settings and ldap_settings.enabled %}
+						<button type="button" class="btn-login-modern btn-secondary-modern btn-ldap-login">
+							{{ _("Sign in with LDAP") }}
+						</button>
+						{% endif %}
+					</div>
+				</form>
+				{% endif %}
+
+				{%- if not disable_signup and not disable_user_pass_login -%}
+				<div class="form-footer">
+					<span>{{ _("Don't have an account?") }}</span>
+					<a href="#signup">{{ _("Create account") }}</a>
+				</div>
+				{%- endif -%}
+			</section>
+
+			<!-- =============== EMAIL LOGIN SECTION =============== -->
+			{%- if social_login -%}
+			<section class="login-ui-section for-email-login" id="section-email-login">
+				<div class="section-header">
+					<h2>{{ _("Email Login") }}</h2>
+					<p class="text-muted">{{ _("Sign in with your email and password") }}</p>
+				</div>
+				<form class="login-ui-form form-login" role="form">
+					<div class="form-group-modern">
+						<div class="input-wrapper">
+							<input type="text" id="email_login_email" class="input-modern" placeholder=" " required autofocus autocomplete="username">
+							<label for="email_login_email" class="label-modern">{{ login_label or _("Email") }}</label>
+							<div class="input-icon">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+							</div>
+						</div>
+					</div>
+					<div class="form-group-modern">
+						<div class="input-wrapper">
+							<input type="password" id="email_login_password" class="input-modern" placeholder=" " required autocomplete="current-password">
+							<label for="email_login_password" class="label-modern">{{ _("Password") }}</label>
+							<div class="input-icon">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+							</div>
+							<button type="button" class="toggle-password" toggle="#email_login_password">
+								<svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+							</button>
+						</div>
+					</div>
+					<div class="form-actions">
+						<button type="submit" class="btn-login-modern btn-primary-modern">
+							<span class="btn-text">{{ _("Sign In") }}</span>
+							<span class="btn-loader"><svg class="spinner" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 70" stroke-linecap="round"/></svg></span>
+						</button>
+					</div>
+				</form>
+				<div class="form-footer">
+					<a href="#login">{{ _("← Back to login") }}</a>
+				</div>
+			</section>
+			{%- endif -%}
+
+			<!-- =============== SIGNUP SECTION =============== -->
+			<section class="login-ui-section for-signup {{ 'signup-disabled' if disable_signup else '' }}" id="section-signup">
+				<div class="section-header">
+					<h2>{{ _("Create Account") }}</h2>
+					<p class="text-muted">{{ _("Join {0} today").format(app_name or _("Frappe")) }}</p>
+				</div>
+				{%- if not disable_signup -%}
+				<form class="login-ui-form form-signup" role="form">
+					<div class="form-group-modern">
+						<div class="input-wrapper">
+							<input type="text" id="signup_fullname" class="input-modern" placeholder=" " required autocomplete="name">
+							<label for="signup_fullname" class="label-modern">{{ _("Full Name") }}</label>
+							<div class="input-icon">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+							</div>
+						</div>
+					</div>
+					<div class="form-group-modern">
+						<div class="input-wrapper">
+							<input type="email" id="signup_email" class="input-modern" placeholder=" " required autocomplete="email">
+							<label for="signup_email" class="label-modern">{{ _("Email") }}</label>
+							<div class="input-icon">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+							</div>
+						</div>
+					</div>
+					<div class="form-actions">
+						<button type="submit" class="btn-login-modern btn-primary-modern">
+							<span class="btn-text">{{ _("Create Account") }}</span>
+							<span class="btn-loader"><svg class="spinner" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 70" stroke-linecap="round"/></svg></span>
+						</button>
+					</div>
+				</form>
+				{%- else -%}
+				<div class="signup-disabled-message">
+					<div class="disabled-icon">
+						<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+					</div>
+					<p>{{ _("Signups have been disabled for this site.") }}</p>
+					<a href="/" class="btn-login-modern btn-secondary-modern" style="display:inline-block;text-align:center;">{{ _("Go to Home") }}</a>
+				</div>
+				{%- endif -%}
+				<div class="form-footer">
+					<span>{{ _("Already have an account?") }}</span>
+					<a href="#login">{{ _("Sign in") }}</a>
+				</div>
+			</section>
+
+			<!-- =============== FORGOT PASSWORD SECTION =============== -->
+			<section class="login-ui-section for-forgot" id="section-forgot">
+				<div class="section-header">
+					<div class="section-icon">
+						<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+					</div>
+					<h2>{{ _("Reset Password") }}</h2>
+					<p class="text-muted">{{ _("Enter your email and we'll send you a reset link") }}</p>
+				</div>
+				<form class="login-ui-form form-forgot" role="form">
+					<div class="form-group-modern">
+						<div class="input-wrapper">
+							<input type="email" id="forgot_email" class="input-modern" placeholder=" " required autofocus autocomplete="username">
+							<label for="forgot_email" class="label-modern">{{ _("Email Address") }}</label>
+							<div class="input-icon">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+							</div>
+						</div>
+					</div>
+					<div class="form-actions">
+						<button type="submit" class="btn-login-modern btn-primary-modern">
+							<span class="btn-text">{{ _("Send Reset Link") }}</span>
+							<span class="btn-loader"><svg class="spinner" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 70" stroke-linecap="round"/></svg></span>
+						</button>
+					</div>
+				</form>
+				<div class="form-footer">
+					<a href="#login">{{ _("← Back to sign in") }}</a>
+				</div>
+			</section>
+
+			<!-- =============== EMAIL LINK LOGIN SECTION =============== -->
+			<section class="login-ui-section for-login-with-email-link" id="section-email-link">
+				<div class="section-header">
+					<div class="section-icon">
+						<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+					</div>
+					<h2>{{ _("Email Link Login") }}</h2>
+					<p class="text-muted">{{ _("We'll email you a magic link for password-free sign in") }}</p>
+				</div>
+				<form class="login-ui-form form-login-with-email-link" role="form">
+					<div class="form-group-modern">
+						<div class="input-wrapper">
+							<input type="email" id="login_with_email_link_email" class="input-modern" placeholder=" " required autofocus autocomplete="username">
+							<label for="login_with_email_link_email" class="label-modern">{{ _("Email Address") }}</label>
+							<div class="input-icon">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+							</div>
+						</div>
+					</div>
+					<div class="form-actions">
+						<button type="submit" class="btn-login-modern btn-primary-modern">
+							<span class="btn-text">{{ _("Send Magic Link") }}</span>
+							<span class="btn-loader"><svg class="spinner" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 70" stroke-linecap="round"/></svg></span>
+						</button>
+					</div>
+				</form>
+				<div class="form-footer">
+					<a href="#login">{{ _("← Back to sign in") }}</a>
+				</div>
+			</section>
+
+			<!-- Status Message -->
+			<div class="login-status-message" id="login-status" style="display:none;">
+				<span class="status-text"></span>
+			</div>
+
+		</div>
+	</div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+{% include "login_ui/templates/includes/login_ui.js" %}
+</script>
+{% endblock %}
